@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>구자욱 308억 · 원태인 195억 그 다음, 지금 미계약 FA는 어디로 가야 최적인가 — KU-SDA 매거진</title>
+  <style>
+    :root {
+      --ink: #0f172a;
+      --ink-soft: #334155;
+      --muted: #64748b;
+      --accent: #1b365d;
+      --crimson: #b91c1c;
+      --teal: #0f766e;
+      --border: #e2e8f0;
+      --surface: #f8fafc;
+      --bg: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f1f5f9;
+      color: var(--ink);
+      font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", -apple-system, sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 900px;
+      margin: 32px auto;
+      background: var(--bg);
+      padding: 50px 58px 58px;
+      box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+      border-radius: 4px;
+    }
+
+    .masthead {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 9px;
+      margin-bottom: 22px;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    .masthead .brand {
+      font-weight: 800;
+      color: var(--accent);
+      font-size: 13px;
+    }
+
+    h1 {
+      font-size: 29px;
+      line-height: 1.28;
+      letter-spacing: -0.025em;
+      margin: 0 0 10px;
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    .subtitle {
+      font-size: 15.5px;
+      line-height: 1.52;
+      color: var(--ink-soft);
+      margin: 0 0 16px;
+      font-weight: 500;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 0;
+      margin-bottom: 22px;
+    }
+
+    .hero-wrap { margin: 0 0 22px; }
+    .hero-wrap img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 3px;
+      display: block;
+    }
+
+    .caption {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+
+    .exec-box {
+      background: var(--surface);
+      border-left: 3.5px solid var(--accent);
+      padding: 16px 20px;
+      margin: 0 0 24px;
+    }
+
+    .exec-box h2 {
+      margin: 0 0 8px;
+      padding: 0;
+      border: none;
+      font-size: 15px;
+      color: var(--accent);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 12px 0 4px;
+    }
+
+    .kpi-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 3px;
+    }
+
+    .kpi-label { font-size: 11px; color: var(--muted); margin-bottom: 3px; }
+    .kpi-val { font-size: 18px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+    .kpi-val.accent { color: var(--accent); }
+    .kpi-val.teal { color: var(--teal); }
+    .kpi-val.crimson { color: var(--crimson); }
+    .kpi-sub { font-size: 11px; color: var(--ink-soft); margin-top: 2px; }
+
+    h2 {
+      font-size: 19.5px;
+      line-height: 1.35;
+      color: var(--ink);
+      margin: 30px 0 10px;
+      padding-bottom: 5px;
+      border-bottom: 1.5px solid var(--border);
+      letter-spacing: -0.02em;
+      font-weight: 800;
+    }
+
+    h3 {
+      font-size: 15px;
+      color: var(--accent);
+      margin: 18px 0 7px;
+      font-weight: 700;
+    }
+
+    p {
+      margin: 0 0 11px;
+      font-size: 14px;
+      color: #1e293b;
+      text-align: justify;
+      word-break: keep-all;
+    }
+
+    ul, ol { margin: 5px 0 12px; padding-left: 19px; }
+    li { margin-bottom: 5px; font-size: 13.7px; color: #1e293b; word-break: keep-all; }
+
+    .figure {
+      margin: 18px 0 20px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid #e2e8f0;
+      border-radius: 2px;
+      background: #ffffff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 16px;
+      font-size: 12px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    th, td {
+      padding: 6.5px 7px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th {
+      background: var(--surface);
+      font-weight: 700;
+      color: var(--ink);
+      border-top: 1.5px solid var(--ink);
+      border-bottom: 1.5px solid #cbd5e1;
+      font-size: 11.5px;
+      white-space: nowrap;
+    }
+
+    td.num, th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    td:first-child { white-space: nowrap; }
+
+    tr.highlight td { background: #f8fafc; font-weight: 700; }
+
+    .note-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--teal);
+      padding: 12px 15px;
+      margin: 14px 0 16px;
+      font-size: 13px;
+      color: var(--ink-soft);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .footer-meta {
+      margin-top: 24px;
+      padding-top: 12px;
+      border-top: 1.5px solid var(--border);
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm 13mm 13mm 13mm;
+      }
+      body { background: #ffffff; line-height: 1.52; }
+      .page { max-width: none; margin: 0; padding: 0; box-shadow: none; border-radius: 0; }
+      .masthead { margin-bottom: 11px; padding-bottom: 6px; font-size: 10.5px; }
+      h1 { font-size: 21.5px; margin-bottom: 6px; }
+      .subtitle { font-size: 12.2px; margin-bottom: 9px; }
+      .meta { font-size: 10.5px; padding: 5px 0; margin-bottom: 12px; }
+      .hero-wrap { margin-bottom: 12px; }
+      .hero-wrap img { max-height: 188px; }
+      .exec-box { padding: 10px 13px; margin-bottom: 14px; }
+      .kpi-grid { gap: 7px; margin: 8px 0 4px; }
+      .kpi-card { padding: 7px 9px; }
+      .kpi-val { font-size: 15px; }
+      .kpi-label, .kpi-sub { font-size: 9.8px; }
+      h2 { font-size: 15.2px; margin: 15px 0 7px; padding-bottom: 3px; break-after: avoid; page-break-after: avoid; }
+      h3 { font-size: 12.5px; margin: 10px 0 4px; break-after: avoid; page-break-after: avoid; }
+      p, li { font-size: 10.8px; margin-bottom: 6px; }
+      ul, ol { margin: 3px 0 7px; }
+      .figure { margin: 10px 0 11px; }
+      .caption { font-size: 9.5px; margin-top: 3px; }
+      table { font-size: 9.6px; margin: 7px 0 10px; }
+      th, td { padding: 4px 5px; }
+      .note-box { padding: 8px 11px; margin: 9px 0 10px; font-size: 10.3px; }
+      .footer-meta { margin-top: 13px; padding-top: 8px; font-size: 9.6px; }
+    }
+  </style>
+</head>
+<body>
+  <article class="page">
+    <div class="masthead">
+      <span class="brand">KU-SDA DATA MAGAZINE</span>
+      <span>2027 KBO FREE AGENT VALUATION &amp; OPTIMAL TEAM MATCHING · 2026.12.06</span>
+    </div>
+
+    <h1>구자욱 308억 · 원태인 195억 그 다음, 지금 미계약 FA는 어디로 가야 최적인가</h1>
+    <p class="subtitle">88만 구 3D 트래킹 적정가치, A·B·C 등급 보상세, 그리고 헝가리안 최적 배정·1만 회 시뮬레이션으로 본 2027 KBO 스토브리그 2라운드 지도</p>
+
+    <div class="meta">
+      <span><strong>작성</strong> 허창민 (KU-SDA)</span>
+      <span><strong>기준일</strong> 2026년 12월 6일 (미계약 핵심 FA 14인 대상)</span>
+      <span><strong>데이터</strong> 2023–2026 3D 트래킹 882,837구 · ML Pitching+ · Statiz 4개 시즌</span>
+    </div>
+
+    <div class="hero-wrap">
+      <img src="outputs/media/hero_kbo_fa_optimal_fit_16x9.jpg" alt="인천 SSG 랜더스필드 전경" />
+      <div class="caption">인천 SSG 랜더스필드 전경. 구자욱의 SSG 8년 308억 원 이적(12월 3일)과 원태인의 삼성 4년 195억 원 잔류(12월 6일)로 1라운드가 끝난 지금, 남은 미계약 FA들의 행선지가 2027년 5강과 우승 판도를 가른다. (Wikimedia Commons, CC BY-SA 4.0)</div>
+    </div>
+
+    <div class="exec-box">
+      <h2>핵심 요약 (Executive Summary)</h2>
+      <p style="margin-bottom: 6px;">구자욱·원태인 대형 계약 체결 직후 시장에 남은 <strong>미계약 FA 16명(핵심 14인)</strong>을 88만 구 3D 트래킹, A·B·C 등급 보상세, 10개 구단 포지션별 전력 공백, 그리고 헝가리안 최적 배정과 10,000회 몬테카를로 시뮬레이션으로 해부했다.</p>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">미계약 실질 1순위 (박동원 · B)</div>
+          <div class="kpi-val accent">86.9억 (3년)</div>
+          <div class="kpi-sub">2027 예상 3.81 WAR · LG 잔류 시 5강 +20.4%p</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">최대 저평가 머니볼 (권희동 · B)</div>
+          <div class="kpi-val teal">+2.35 WAR 괴리</div>
+          <div class="kpi-sub">Chase 17.8% · ZCon 91.8% · BABIP .265 불운</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">2027 시뮬레이션 최대 점프</div>
+          <div class="kpi-val crimson">5강 +31.6%p</div>
+          <div class="kpi-sub">롯데 +31.6%p · LG +30.8%p · 삼성 우승 21.7%</div>
+        </div>
+      </div>
+    </div>
+
+    <h2>1. 88만 구 3D 트래킹 감사: 누가 진짜 저평가고 누가 함정인가</h2>
+    <p>FA 시장에서 가장 비싼 실수는 직전 시즌의 표면 결과(OPS·ERA·WAR)만 보고 가격을 매기는 것이다. 2023–2026 KBO 882,837구 3D 트래킹과 자체 머신러닝 Stuff+·Location+·Pitching+를 결합해 미계약 핵심 FA 14인의 결과와 과정을 분리했다.</p>
+
+    <figure class="figure">
+      <img src="outputs/figures/fig1_fa_3d_mispricing_audit.png" alt="미계약 FA 12인의 결과 vs 3D 과정 괴리" />
+      <figcaption class="caption">그림 1. 좌측: 미계약 야수 FA 8인의 2026 실제 WAR과 2027 3D 보정 예상 WAR 비교. 우측: 미계약 불펜 FA 4인의 2026 FIP vs ERA 괴리와 ML Stuff+/Location+/Pitching+ 실체.</figcaption>
+    </figure>
+
+    <h3>1.1 홍창기의 2026년 부진은 불운이 아니라 컨택 경고 신호다</h3>
+    <p>2023년 WAR 6.89(wRC+ 161), 2024년 5.23(wRC+ 142)을 기록한 <strong>홍창기(LG, OF, A등급, 34세)</strong>는 2025년 부상(215 PA) 이후 2026년 518 PA 동안 OPS .659, 홈런 0, WAR 1.47로 급락했다. 3D 트래킹 4년 궤적을 보면 <strong>눈은 전혀 망가지지 않았다</strong>(Chase% 16.5% → 15.2% → 13.5% → <strong>14.7%</strong>, 리그 평균 29.2%의 절반 · BB% 15.1% 유지). 그러나 <strong>존 내 컨택률(Zone Contact%)이 92.5% → 86.8%(-5.7%p)로 급락</strong>하며 리그 평균(87.2%) 아래로 떨어졌고, 삼진율(K%)도 12.9% → 20.8%로 치솟았다. BABIP .317 역시 불운이 아닌 평균 회귀다. 2027년 2.98 WAR 반등은 가능하지만 A등급 보상세(27.0억)까지 안고 100억 이상 베팅할 대상은 아니다.</p>
+
+    <h3>1.2 야수 숨은 대박(박동원·권희동·김호령) vs 불펜 4인방의 Pitching+ 실체</h3>
+    <ul>
+      <li><strong>박동원 (LG · C · B등급 · 37세 — 시장 실질 1순위)</strong>: 2026년 WAR 2.37 하락은 BABIP .268 불운이 주도했다. 볼넷률은 <strong>13.1% 커리어하이</strong>로 오히려 개선됐고, ABS 시대 포수 프레이밍 페널티 소멸의 최대 수혜자다(2027 예상 <strong>3.81 WAR</strong>, 3년 공정가치 <strong>86.9억</strong>).</li>
+      <li><strong>권희동 (NC · OF · B등급 · 36세 — 시장 최대 머니볼)</strong>: 2026 WAR -0.06에 가려졌지만 <strong>Chase% 17.8%, BB% 14.4%, Whiff% 12.4%, Zone Contact% 91.8%</strong>(+3.9%p 상승)가 살아 있다. BABIP .265 불운만 걷히면 <strong>2.29 WAR(+2.35 괴리)</strong> 반등이 기대된다.</li>
+      <li><strong>김호령 (KIA · OF · C등급 · 35세 — 유일한 보상선수 0)</strong>: 2년 연속 1.9–2.8 WAR 풀타임 중견수이자 보상선수가 없는 유일한 C등급(현금 3.3억). 다만 Chase% 34.8%의 타격 변동성 탓에 3년 25–28억 선의 가성비 계약이 정확하다.</li>
+      <li><strong>불펜 4인방 해부</strong>: <strong>박상원(한화·A)</strong>은 FF 148.4 km/h 커리어하이·Stuff+ 107.8·FIP 3.75(ERA 4.80)로 구위 최정상. <strong>박치국(두산·B·29세)</strong>은 유일한 20대에 FIP 4.04(ERA 5.40, -1.36 불운)·Pitching+ 105.4 커리어하이로 불펜 이적 1순위 바겐세일. <strong>김민수(KT·B)</strong>는 Location+ 113.5·Pitching+ 110.8(4인 1위)·CSW% 30.3%의 ABS 특화형이다. 반면 <strong>한승혁(KT·B)</strong>은 148.6 km/h에도 Zone% 38.1%·Pitching+ 90.6(최하위)으로 전형적 함정이며, <strong>KT A등급 외야 2인(김민혁·배정대)</strong>과 <strong>최재훈(38세·OPS .462·ABS 프레이밍 소멸)</strong> 역시 과투자 경보 대상이다.</li>
+    </ul>
+
+    <h2>2. 10개 구단 2027 전력 공백과 등급 보상세의 경제학</h2>
+    <p>구자욱(삼성 → SSG), 원태인(삼성 잔류), 최지훈(SSG 잔류), 양의지(두산 잔류)의 체결을 반영하고 미계약 14인을 원소속 팀에서 일시 제외한 <strong>2027 계약 전 포지션별 WAR 지도</strong>(그림 2 좌측)는 각 구단의 절박한 구멍을 드러낸다. LG는 포수 <strong>-0.22 WAR(리그 꼴찌)</strong>, 삼성은 구자욱 이탈로 외야가 <strong>10.74 → 5.15 WAR 반토막</strong>, NC는 내야 1위(14.88)와 대비되는 외야(3.02)·불펜(-1.16) 양극화, 한화는 득점 공동 1위 타선 뒤의 <strong>불펜 -1.44 WAR</strong>, 롯데는 투수 강점(21.8) 뒤의 포수(1.35)·외야(5.51) 결핍이 뚜렷하다.</p>
+
+    <figure class="figure">
+      <img src="outputs/figures/fig2_team_2027_positional_gaps.png" alt="10개 구단 2027 전력 공백과 A·B·C 등급 보상세 격차" />
+      <figcaption class="caption">그림 2. 좌측: 구자욱 이적·원태인 잔류·미계약 14인 이탈을 반영한 10개 구단 포지션별 WAR 공백. 우측: WAR당 9.0억 원(할인율 5%) 기준 공정가치와 A·B·C 등급 보상세 차감 후 타구단 상한가 비교.</figcaption>
+    </figure>
+
+    <table>
+      <thead>
+        <tr>
+          <th>선수 (원소속)</th>
+          <th>포지션·등급</th>
+          <th class="num">27나이</th>
+          <th class="num">26 WAR</th>
+          <th class="num">27예상</th>
+          <th class="num">기간</th>
+          <th class="num">공정가치</th>
+          <th class="num">보상세</th>
+          <th class="num">외부 상한</th>
+          <th>3D 시장 진단</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="highlight">
+          <td>박동원 (LG)</td><td>C · B</td><td class="num">37세</td><td class="num">2.37</td><td class="num">3.81</td><td class="num">3년</td><td class="num">86.9억</td><td class="num">18.5억</td><td class="num">68.4억</td><td>시장 실질 1순위 (ABS 수혜)</td>
+        </tr>
+        <tr class="highlight">
+          <td>홍창기 (LG)</td><td>OF · A</td><td class="num">34세</td><td class="num">1.47</td><td class="num">2.98</td><td class="num">4년</td><td class="num">82.3억</td><td class="num">27.0억</td><td class="num">55.3억</td><td>선구안 1위 · 컨택 하락 경고</td>
+        </tr>
+        <tr>
+          <td>정수빈 (두산)</td><td>OF · B</td><td class="num">37세</td><td class="num">1.95</td><td class="num">2.38</td><td class="num">3년</td><td class="num">50.0억</td><td class="num">12.5억</td><td class="num">37.5억</td><td>안정형 중견수 (ZCon 92%)</td>
+        </tr>
+        <tr class="highlight">
+          <td>권희동 (NC)</td><td>OF · B</td><td class="num">36세</td><td class="num">-0.06</td><td class="num">2.29</td><td class="num">3년</td><td class="num">47.7억</td><td class="num">9.0억</td><td class="num">38.7억</td><td>저평가 머니볼 1위 (+2.35)</td>
+        </tr>
+        <tr>
+          <td>박상원 (한화)</td><td>RP · A</td><td class="num">33세</td><td class="num">0.69</td><td class="num">1.48</td><td class="num">4년</td><td class="num">38.8억</td><td class="num">21.6억</td><td class="num">17.2억</td><td>Stuff+ 108 · 원소속 필수 사수</td>
+        </tr>
+        <tr>
+          <td>박치국 (두산)</td><td>RP · B</td><td class="num">29세</td><td class="num">-0.32</td><td class="num">1.10</td><td class="num">4년</td><td class="num">31.9억</td><td class="num">8.9억</td><td class="num">23.0억</td><td>유일 20대 · Pit+ 105 바겐세일</td>
+        </tr>
+        <tr>
+          <td>김호령 (KIA)</td><td>OF · C</td><td class="num">35세</td><td class="num">1.90</td><td class="num">1.47</td><td class="num">3년</td><td class="num">28.3억</td><td class="num">3.3억</td><td class="num">25.0억</td><td>C등급 보상선수 0 (가성비)</td>
+        </tr>
+        <tr>
+          <td>김민수 (KT)</td><td>RP · B</td><td class="num">35세</td><td class="num">-0.33</td><td class="num">0.93</td><td class="num">3년</td><td class="num">18.4억</td><td class="num">9.0억</td><td class="num">9.4억</td><td>Pitching+ 110.8 ABS 특화</td>
+        </tr>
+        <tr>
+          <td>김상수 (KT)</td><td>IF · B</td><td class="num">37세</td><td class="num">1.84</td><td class="num">1.21</td><td class="num">2년</td><td class="num">17.4억</td><td class="num">11.5억</td><td class="num">5.9억</td><td>KT 내야 공백 방어 잔류</td>
+        </tr>
+        <tr>
+          <td>최재훈 (한화)</td><td>C · B</td><td class="num">38세</td><td class="num">-0.70</td><td class="num">0.98</td><td class="num">2년</td><td class="num">13.4억</td><td class="num">12.5억</td><td class="num">5.0억</td><td>에이징·ABS 경고 (허인서 부상)</td>
+        </tr>
+        <tr>
+          <td>김민혁 · 배정대</td><td>OF · A</td><td class="num">32세</td><td class="num">-0.10 / .13</td><td class="num">0.55 / .25</td><td class="num">3년</td><td class="num">8.7 / 2.5억</td><td class="num">22억+</td><td class="num">5.0억</td><td>A등급 보상세 가치 함정</td>
+        </tr>
+        <tr>
+          <td>한승혁 (KT)</td><td>RP · B</td><td class="num">34세</td><td class="num">-0.12</td><td class="num">0.25</td><td class="num">3년</td><td class="num">2.5억</td><td class="num">8.7억</td><td class="num">5.0억</td><td>제구 붕괴 (Zone 38% · Pit+ 91)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>3. 누가 어디로 가야 최적인가: 헝가리안 알고리즘 리그 전체 최적 배정</h2>
+    <p>10개 구단 × 핵심 미계약 FA 8인의 80개 조합에 대해 포지션 대체 대비 순상승 WAR(ΔWAR), 홈구장 파크팩터, 등급 보상세, 그리고 10,000회 2027 몬테카를로 5강·우승 확률 상승폭을 결합한 종합 적합도(Fit Score)를 산출했다. 이후 각 구단 포지션당 최대 1명 제약을 걸어 <strong>헝가리안 알고리즘(Linear Assignment)</strong>으로 리그 전체 한계가치를 극대화하는 최적 균형을 도출했다.</p>
+
+    <figure class="figure">
+      <img src="outputs/figures/fig3_optimal_fit_matrix_and_equilibrium.png" alt="10개 구단 x 미계약 FA 8인 최적 매칭 지도 및 헝가리안 최적 배정" />
+      <figcaption class="caption">그림 3. 좌측: 80개 구단-선수 조합의 2027 5강 확률 상승 지도(붉은 테두리 = 헝가리안 리그 전체 최적 배정, 별표 = 원소속). 우측: 최적 배정 8인의 종합 점수 및 잔류·이적 구분.</figcaption>
+    </figure>
+
+    <table>
+      <thead>
+        <tr>
+          <th>선수 (포지션·등급)</th>
+          <th>원소속</th>
+          <th>헝가리안 최적 배정</th>
+          <th class="num">ΔWAR</th>
+          <th class="num">5강 상승</th>
+          <th>외부 이적 1순위 (플랜 B)</th>
+          <th>최적 매칭 근거</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="highlight">
+          <td>박동원 (C·B)</td><td>LG</td><td><strong>LG 잔류</strong></td><td class="num">+3.83</td><td class="num">+20.4%p</td><td>SSG (+15.9%) / 롯데 (+16.0%) / 삼성</td><td>LG 포수 -0.22 방어 · 이적 시 삼성 우승권·롯데/SSG 5강 급등</td>
+        </tr>
+        <tr>
+          <td>홍창기 (OF·A)</td><td>LG</td><td><strong>LG 잔류</strong></td><td class="num">+2.25</td><td class="num">+12.3%p</td><td>NC (+11.8%) / 롯데 (+11.8%)</td><td>A등급 27억 보상세 탓에 LG 잔류 압도 · 외부에선 외야 9위 NC</td>
+        </tr>
+        <tr>
+          <td>권희동 (OF·B)</td><td>NC</td><td><strong>NC 잔류</strong></td><td class="num">+1.94</td><td class="num">+10.0%p</td><td>롯데 (+10.2%)</td><td>3D 저평가 출루 머신 · NC 사수 최우선, 이탈 시 롯데 외야 최적</td>
+        </tr>
+        <tr>
+          <td>박상원 (RP·A)</td><td>한화</td><td><strong>한화 잔류</strong></td><td class="num">+1.65</td><td class="num">+7.6%p</td><td>NC (+6.7%)</td><td>불펜 -1.44 한화의 유일한 108 Stuff+ 필승조 · A등급 장벽</td>
+        </tr>
+        <tr>
+          <td>정수빈 (OF·B)</td><td>두산</td><td><strong>두산 잔류</strong></td><td class="num">+1.35</td><td class="num">+6.5%p</td><td>NC (+10.5%) / 롯데 (+10.6%)</td><td>잠실 수비·5강 방어 핵심 · 이탈 시 NC·롯데 중견수 즉각 보강</td>
+        </tr>
+        <tr class="highlight">
+          <td>김호령 (OF·C)</td><td>KIA</td><td><strong>롯데 이적</strong></td><td class="num">+1.07</td><td class="num">+5.7%p</td><td>NC (+6.0%) / 삼성 (구자욱 대체)</td><td>유일 C등급 보상 0 · 레이예스 외 공백인 롯데 외야 최고 가성비</td>
+        </tr>
+        <tr class="highlight">
+          <td>김민수 (RP·B)</td><td>KT</td><td><strong>NC 이적</strong></td><td class="num">+1.07</td><td class="num">+5.7%p</td><td>한화 (+5.1%) / SSG (+3.0%)</td><td>불펜 여유 KT에서 불펜 -1.16 NC로 이동 시 Pit+ 110.8 즉시 전력</td>
+        </tr>
+        <tr class="highlight">
+          <td>박치국 (RP·B)</td><td>두산</td><td><strong>키움 이적</strong></td><td class="num">+1.42</td><td class="num">+0.4%p</td><td>NC (+6.6%) / 한화 (+5.8%)</td><td>29세 유일 20대 B등급 · 컨텐더 기준 NC·한화 불펜 1순위 바겐세일</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>4. 2027 시즌 10,000회 몬테카를로: 5개 구단 최적 패키지 시뮬레이션</h2>
+    <p>구단별 가장 취약한 포지션에 최적 미계약 FA 패키지를 묶어 투자했을 때 2027년 144경기 성적과 우승 확률이 어떻게 변하는지 10,000회 시뮬레이션으로 검증했다.</p>
+
+    <figure class="figure">
+      <img src="outputs/figures/fig4_2027_monte_carlo_scenarios.png" alt="5개 구단 2027 시즌 10,000회 몬테카를로 시뮬레이션" />
+      <figcaption class="caption">그림 4. 좌측: 5개 구단별 최적 FA 패키지 보강 전후 2027 5강 진출 확률 변화. 우측: 한국시리즈 우승 확률 도약 및 보상세 포함 총 투자 규모.</figcaption>
+    </figure>
+
+    <div class="note-box">
+      <strong>5개 구단 핵심 시뮬레이션 요약 (보상세 포함 총 투자 규모)</strong><br />
+      · <strong>LG (박동원·홍창기 동시 잔류, 169억)</strong>: 71.3승 → 76.8승 · 5강 <strong>42.5% → 73.2% (+30.8%p)</strong> · 우승 <strong>5.0% → 13.7% (2.7배)</strong><br />
+      · <strong>삼성 (구자욱 공백에 박동원 B + 김호령 C, 137억)</strong>: 76.9승 → 80.1승 · 5강 75.3% → 87.8% · 우승 <strong>14.2% → 21.7% (+7.5%p)</strong><br />
+      · <strong>롯데 (박동원 B + 권희동 B + 김호령 C, 194억)</strong>: 69.5승 → 74.8승 · 5강 <strong>31.6% → 63.2% (+31.6%p)</strong> · 우승 3.1% → 10.0%<br />
+      · <strong>NC (권희동 잔류 + 박치국 B + 김호령 C, 120억)</strong>: 69.7승 → 73.6승 · 5강 <strong>33.5% → 56.1% (+22.6%p)</strong> · 우승 3.4% → 8.0%<br />
+      · <strong>한화 (박상원 사수 + 박치국 B + 김민수 B, 107억)</strong>: 69.0승 → 72.6승 · 5강 <strong>30.0% → 49.9% (+19.9%p)</strong> · 우승 2.9% → 6.7%
+    </div>
+
+    <h2>5. 스토브리그 2라운드 프런트 최종 행동 지침</h2>
+    <ol>
+      <li><strong>원소속 A등급은 잡고 타구단 A등급 추격은 멈춰라</strong>: 홍창기(보상세 27억)와 박상원(22억)은 원소속 잔류에서만 정가가 성립한다. 외부 영입전은 <strong>B·C등급 3D 저평가 자원(박동원·권희동·박치국·김민수·김호령)</strong>에 집중해야 한다.</li>
+      <li><strong>표면 성적이 아니라 3D 과정과 Pitching+를 사라</strong>: WAR -0.06 권희동, ERA 5.40 박치국(29세), ERA 5.70 김민수(Pitching+ 110.8)는 시장이 표면 성적 때문에 할인해 놓은 대표적 바겐세일이다. 구속만 빠른 한승혁(Pitching+ 90.6)과 KT A등급 외야 2인은 피해야 한다.</li>
+      <li><strong>강점 중복보다 5강 경계선의 구멍을 저격하라</strong>: 84승 KT의 외야 보강은 5강 확률을 +0.5%p만 움직이지만, 69–71승 경계선에 몰린 LG·롯데·NC·한화·SSG가 약점 포지션에 2–3 WAR을 채우면 5강 확률이 <strong>+15–31%p</strong> 요동친다.</li>
+    </ol>
+
+    <div class="footer-meta">
+      <strong>데이터 및 재현 안내</strong> · 원천: 2023–2026 KBO 3D 트래킹(882,837구), 자체 ML Stuff+/Location+/Pitching+, Statiz 4개 시즌 기록, 2026년 12월 6일 기준 KBO 공식 FA 등급 및 체결 현황. 파이프라인(<code>compute_fa_optimal_fit.py</code>)과 시각화 코드(<code>generate_fa_fit_charts.py</code>)로 본문의 모든 수치·최적 배정·10,000회 시뮬레이션과 차트 4종을 100% 재현할 수 있습니다.
+    </div>
+  </article>
+</body>
+</html>
