@@ -39,7 +39,48 @@
 
 ---
 
-## Reproducibility
+## Repository Structure & Data Dictionary
+
+```text
+├── compute_fa_optimal_fit.py              # Valuation, 3D audit, Hungarian assignment & Monte Carlo pipeline (CLI)
+├── generate_fa_fit_charts.py              # Standalone Matplotlib 4-figure generator (300 DPI PNG + SVG)
+├── portfolio_demo.py                      # Zero-external-data verification CLI summary
+├── ku_sda_2027_kbo_fa_optimal_fit.md      # Editorial feature article (Korean Markdown)
+├── ku_sda_2027_kbo_fa_optimal_fit.html    # Web & print-ready editorial HTML
+├── ku_sda_2027_kbo_fa_optimal_fit.pdf     # 4-page headerless print magazine PDF
+├── requirements.txt                       # Python dependencies
+├── LICENSE                                # MIT License
+└── outputs/
+    ├── fa_optimal_fit_verified.json       # Single-source-of-truth verified metrics JSON
+    ├── data/                              # 8 exported UTF-8-SIG analysis CSVs (see table below)
+    ├── figures/                           # 4 publication figures (PNG 300 DPI + SVG)
+    └── media/                             # 16:9 CC BY-SA 4.0 hero photograph
+```
+
+| File (`outputs/data/`) | Rows | Description |
+| :--- | :---: | :--- |
+| `unsigned_fa_14_valuation_3d.csv` | 14 | Full 3D-adjusted 2027 WAR, NPV fair value, A/B/C compensation cost & external ceilings |
+| `hong_changki_4yr_3d_profile.csv` | 4 | Hong Chang-ki 2023–2026 `O-Swing%`, `Whiff%`, `Z-Contact%`, `BB%`, `K%` trajectory |
+| `bullpen_fa_4_3d_profile.csv` | 15 | 4 unsigned bullpen FAs' multi-year ERA, FIP, `Stuff+`, `Location+`, `Pitching+` |
+| `team_2027_positional_gaps.csv` | 10 | 10-team pre-signing 2027 positional WAR (`C/IF/OF/SP/RP`) post-Koo Ja-wook & Won Tae-in |
+| `optimal_fit_matrix_10x8.csv` | 80 | Complete 10×8 club-player fit matrix (`ΔWAR`, `ΔTop5%p`, `ΔChamp%p`, `Fit Score`) |
+| `optimal_destinations_summary.csv` | 8 | Per-player #1 overall destination vs #1 external Plan B destination |
+| `global_equilibrium_assignment.csv` | 8 | Simultaneous Hungarian linear assignment market-clearing equilibrium |
+| `monte_carlo_2027_scenarios.csv` | 5 | 10,000-run 2027 Monte Carlo simulation outputs for 5 flagship club FA packages |
+
+---
+
+## Quickstart & Reproducibility
+
+### 1. Instant Verification & Chart Regeneration (No External Raw Files Required)
+
+```bash
+pip install -r requirements.txt
+python3 portfolio_demo.py
+python3 generate_fa_fit_charts.py
+```
+
+### 2. Full Raw-Data Pipeline Reproduction
 
 ```bash
 python3 compute_fa_optimal_fit.py \
@@ -47,8 +88,15 @@ python3 compute_fa_optimal_fit.py \
   --pbp-dir /path/to/hf_kbo_pbp \
   --stuff-csv /path/to/kbo_stuff_location_pitching_plus_2023_2026.csv \
   --out-dir outputs
-
-python3 generate_fa_fit_charts.py
 ```
+
+---
+
+## Data Sources, Attribution & License
+
+- **KBO 3D Pitch Tracking (2023–2026):** `slothman3878/kbo_playbyplay` on Hugging Face (`CC-BY-4.0`).
+- **KBO Season Records & Official FA Grades:** Statiz (2023–2026) and official KBO FA grade disclosures as of December 6, 2026, used strictly for non-commercial sports analytics research.
+- **Hero Photograph:** Incheon SSG Landers Field (`20240504 IncheonSSGLandersField.jpg`), Wikimedia Commons (`CC BY-SA 4.0`).
+- **Code & Editorial License:** Released under the [MIT License](LICENSE).
 
 **Author**: Changmin Heo (`허창민`, KU-SDA)

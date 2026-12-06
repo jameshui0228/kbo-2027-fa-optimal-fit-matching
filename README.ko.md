@@ -25,4 +25,38 @@
 3. **[그림 3 — 10×8 최적 매칭 지도 & 헝가리안 최적 배정](outputs/figures/fig3_optimal_fit_matrix_and_equilibrium.png)**
 4. **[그림 4 — 5개 구단 2027 시즌 10,000회 몬테카를로 시뮬레이션](outputs/figures/fig4_2027_monte_carlo_scenarios.png)**
 
+---
+
+## 저장소 구조 및 공개 데이터 사전
+
+`outputs/data/`에 분석 결과 **CSV 8종과 검증 JSON(`fa_optimal_fit_verified.json`)**이 포함되어 있어, 외부 원천 데이터 없이도 클론 직후 요약 검증과 차트 4종 재현이 가능합니다.
+
+| 파일 (`outputs/data/`) | 행 수 | 내용 |
+| :--- | :---: | :--- |
+| `unsigned_fa_14_valuation_3d.csv` | 14 | 미계약 핵심 FA 14인 3D 보정 2027 예상 WAR · 적정 몸값 · 등급별 FA 보상 부담 · 타구단 상한선 |
+| `hong_changki_4yr_3d_profile.csv` | 4 | 홍창기 2023–2026 볼 스윙률(`O-Swing%`)·헛스윙률·존 컨택률(`Z-Contact%`) 4년 궤적 |
+| `bullpen_fa_4_3d_profile.csv` | 15 | 미계약 불펜 4인방 다년 ERA·FIP·`Stuff+`·`Location+`·`Pitching+` 추이 |
+| `team_2027_positional_gaps.csv` | 10 | 구자욱 이적·원태인 잔류 반영 10개 구단 2027 포지션별(`C/IF/OF/SP/RP`) WAR 공백 |
+| `optimal_fit_matrix_10x8.csv` | 80 | 10개 구단 × 핵심 FA 8인 전체 80개 조합 적합도 매트릭스 (`ΔWAR`, `5강 상승`, `Fit Score`) |
+| `optimal_destinations_summary.csv` | 8 | 선수별 종합 1순위 구단 및 외부 이적 플랜 B 1순위 요약 |
+| `global_equilibrium_assignment.csv` | 8 | 헝가리안 최적 배정 알고리즘 리그 전체 동시 균형 결과 (5명 잔류 · 3명 이적) |
+| `monte_carlo_2027_scenarios.csv` | 5 | 5개 핵심 구단 최적 FA 패키지 10,000회 2027 몬테카를로 시뮬레이션 결과 |
+
+### 바로 실행하기 (외부 원천 데이터 불필요)
+
+```bash
+pip install -r requirements.txt
+python3 portfolio_demo.py            # 핵심 적정 몸값·헝가리안 배정·시뮬레이션 요약 출력
+python3 generate_fa_fit_charts.py    # 본문 차트 4종(PNG·SVG) 즉시 재현
+```
+
+---
+
+## 출처 및 라이선스
+
+- **KBO 3D 투구 트래킹:** Hugging Face `slothman3878/kbo_playbyplay` (`CC-BY-4.0`)
+- **시즌 기록 및 FA 등급:** Statiz (2023–2026) 및 2026년 12월 6일 기준 KBO 공식 FA 등급·체결 현황 (비상업적 스포츠 데이터 연구 목적)
+- **대표 사진:** 인천 SSG 랜더스필드, Wikimedia Commons (`CC BY-SA 4.0`)
+- **코드 및 원고 라이선스:** [MIT License](LICENSE)
+
 **작성**: 허창민 (KU-SDA)
