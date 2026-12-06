@@ -74,25 +74,25 @@ def make_fig1(fa: pd.DataFrame, fig_dir: Path) -> None:
     ax.scatter(hs["proj_war_2027"], y, s=62, color=NAVY, label="2027 3D 보정 예상 WAR", zorder=4)
 
     notes_h = {
-        "박동원": "BB 13.1% · ABS 수혜",
-        "홍창기": "Chase 14.7% · ZCon 86.8% 하락",
-        "정수빈": "ZCon 92.0% 안정",
-        "권희동": "Chase 17.8% · BABIP .265 저평가",
-        "김호령": "C등급 보상 0 · Chase 34.8%",
-        "김상수": "ZCon 95.5% · 37세 에이징",
+        "박동원": "BB% 13.1% · ABS 수혜",
+        "홍창기": "O-Swing% 14.7% · Z-Contact% 86.8% 하락",
+        "정수빈": "Z-Contact% 92.0% 안정",
+        "권희동": "O-Swing% 17.8% · BABIP .265 저평가",
+        "김호령": "C등급 보상선수 0 · O-Swing% 34.8%",
+        "김상수": "Z-Contact% 95.5% · 만 37세 에이징",
         "최재훈": "OPS .462 · ABS 프레이밍 소멸",
-        "김민혁": "A등급 22억 보상세 함정",
+        "김민혁": "A등급 22억 보상 부담 · 오버페이 주의",
     }
     for yi, r in hs.iterrows():
         diff = float(r["proj_war_2027"]) - float(r["war_2026"])
         col = TEAL if diff >= 0.8 else (CRIMSON if diff < -0.3 else "#334155")
-        ax.text(4.12, yi, f"{diff:+.2f} ({notes_h[r['name']]})", va="center", ha="left", fontsize=7.6, color=col, fontweight="bold" if abs(diff) >= 1.2 else "normal")
+        ax.text(4.10, yi, f"{diff:+.2f} ({notes_h[r['name']]})", va="center", ha="left", fontsize=7.4, color=col, fontweight="bold" if abs(diff) >= 1.2 else "normal")
 
     lbls = [f"{r['name']} ({r['incumbent']} · {r['pos']} · {r['grade']})" for _, r in hs.iterrows()]
     ax.set_yticks(y)
     ax.set_yticklabels(lbls, fontsize=8.4)
     ax.set_xlabel("시즌 WAR (2026 결과 vs 2027 3D 과정 보정)", fontsize=9.1)
-    ax.set_xlim(-1.05, 8.25)
+    ax.set_xlim(-1.05, 9.35)
     ax.set_xticks([-1, 0, 1, 2, 3, 4])
     ax.xaxis.grid(True, linestyle="-", alpha=0.7)
     ax.set_title("A. 미계약 야수 FA 8인: 결과 WAR vs 3D 보정 가치", fontsize=10.6, fontweight="bold", loc="left", pad=22)
@@ -113,8 +113,8 @@ def make_fig1(fa: pd.DataFrame, fig_dir: Path) -> None:
         ax.plot([fip, era], [yi, yi], color=col, lw=2.6, alpha=0.85, zorder=2)
         ax.text(fip - 0.12, yi, f"{fip:.2f}", va="center", ha="right", fontsize=8.2, color=NAVY, fontweight="bold")
         ax.text(era + 0.10, yi, f"{era:.2f}", va="center", ha="left", fontsize=8.2, color=CRIMSON)
-        sub_txt = f"Stuff+ {r['stuff_plus_2026']:.0f} | Loc+ {r['loc_plus_2026']:.0f} | Pit+ {r['pit_plus_2026']:.1f} | FF {r['ff_v_2026']:.1f}"
-        ax.text(3.05, yi - 0.30, sub_txt, va="top", ha="left", fontsize=7.6, color="#475569")
+        sub_txt = f"Stuff+ {r['stuff_plus_2026']:.0f} | Location+ {r['loc_plus_2026']:.0f} | Pitching+ {r['pit_plus_2026']:.1f} | 포심 {r['ff_v_2026']:.1f}"
+        ax.text(2.96, yi - 0.30, sub_txt, va="top", ha="left", fontsize=7.1, color="#475569")
 
     ax.scatter(ps["fip_2026"], yp, s=65, color=NAVY, label="2026 FIP (실력 지표)", zorder=4)
     ax.scatter(ps["era_2026"], yp, s=58, facecolors="#FFFFFF", edgecolors=CRIMSON, lw=1.7, label="2026 ERA (표면 성적)", zorder=3)
@@ -130,8 +130,8 @@ def make_fig1(fa: pd.DataFrame, fig_dir: Path) -> None:
     ax.legend(frameon=False, loc="lower left", bbox_to_anchor=(0.0, 1.00), ncol=2, fontsize=8.2)
 
     fig.suptitle("미계약 FA 12인의 결과 vs 3D 과정 괴리: 권희동·박동원·박치국·김민수는 저평가, 한승혁·김민혁은 경고 신호", fontsize=12.3, fontweight="bold", y=0.955, x=0.04, ha="left")
-    fig.text(0.04, 0.90, "2023–2026 KBO 882,837구 3D 트래킹·ML Stuff+/Pitching+ 결합 | 2026년 12월 6일 기준 미계약 승인 FA 대상", fontsize=8.9, color="#475569")
-    fig.text(0.04, 0.015, "주: 야수 2027 예상 WAR은 PA 가중 다년 실력·BABIP 회귀·3D 선구안(Chase%/ZCon%)·에이징 커브·ABS 포수 보정 반영 | 불펜 Pitching+ 리그 평균 = 100", fontsize=7.9, color="#64748B")
+    fig.text(0.04, 0.90, "2023–2026 KBO 882,837구 3D 트래킹·ML 구위+(Stuff+)/제구+(Location+)/종합투구+(Pitching+) 결합 | 2026년 12월 6일 기준 미계약 FA 대상", fontsize=8.8, color="#475569")
+    fig.text(0.04, 0.015, "주: 야수 2027 예상 WAR은 타석(PA) 가중 다년 성적·BABIP 회귀·3D 선구안(O-Swing%/Z-Contact%)·에이징 커브·ABS 포수 보정 반영 | 불펜 Pitching+ 리그 평균 = 100", fontsize=7.8, color="#64748B")
     save_fig(fig, fig_dir / "fig1_fa_3d_mispricing_audit")
 
 
@@ -179,26 +179,26 @@ def make_fig2(gaps: pd.DataFrame, fa: pd.DataFrame, fig_dir: Path) -> None:
     for yi, r in top10.iterrows():
         g_col = CRIMSON if r["grade"] == "A" else (COBALT if r["grade"] == "B" else TEAL)
         ax.plot([r["ext_bid_ceiling_eok"], r["fair_value_eok"]], [yi, yi], color=g_col, lw=3.0, alpha=0.55, zorder=2)
-    ax.scatter(top10["fair_value_eok"], y, s=62, color=NAVY, label="공정가치 (원소속팀 잔류 상한가)", zorder=4)
-    ax.scatter(top10["ext_bid_ceiling_eok"], y, s=56, facecolors="#FFFFFF", edgecolors=CRIMSON, lw=1.7, label="보상세 차감 후 타구단 상한가", zorder=3)
+    ax.scatter(top10["fair_value_eok"], y, s=62, color=NAVY, label="적정 몸값 (원소속 잔류 상한)", zorder=4)
+    ax.scatter(top10["ext_bid_ceiling_eok"], y, s=56, facecolors="#FFFFFF", edgecolors=CRIMSON, lw=1.7, label="보상 부담 차감 후 타구단 상한선", zorder=3)
 
     for yi, r in top10.iterrows():
         g_col = CRIMSON if r["grade"] == "A" else (COBALT if r["grade"] == "B" else TEAL)
-        ax.text(r["fair_value_eok"] + 1.8, yi, f"{r['fair_value_eok']:.0f}억 (외부 {r['ext_bid_ceiling_eok']:.0f}억 · -{r['comp_tax_eok']:.0f}억)", va="center", ha="left", fontsize=7.7, color="#1E293B")
+        ax.text(r["fair_value_eok"] + 1.8, yi, f"{r['fair_value_eok']:.0f}억 (타구단 {r['ext_bid_ceiling_eok']:.0f}억 · -{r['comp_tax_eok']:.0f}억)", va="center", ha="left", fontsize=7.6, color="#1E293B")
 
     blbls = [f"{r['name']} ({r['grade']} · {int(r['term_yrs'])}년)" for _, r in top10.iterrows()]
     ax.set_yticks(y)
     ax.set_yticklabels(blbls, fontsize=8.5)
-    ax.set_xlabel("다년 순현재가치(NPV, 억 원 · WAR당 9.0억 기준)", fontsize=9.1)
-    ax.set_xlim(0, 128)
+    ax.set_xlabel("적정 계약 총액 (다년 NPV, 억 원 · WAR당 9.0억 기준)", fontsize=9.1)
+    ax.set_xlim(0, 132)
     ax.set_xticks([0, 20, 40, 60, 80, 100])
     ax.xaxis.grid(True, linestyle="-", alpha=0.7)
-    ax.set_title("B. A·B·C 등급 보상세가 만드는 잔류 vs 이적 가격 격차", fontsize=10.6, fontweight="bold", loc="left", pad=22)
-    ax.legend(frameon=False, loc="lower left", bbox_to_anchor=(0.0, 1.00), ncol=2, fontsize=8.0, columnspacing=0.9)
+    ax.set_title("B. A·B·C 등급 보상 부담이 만드는 잔류 vs 이적 가격 격차", fontsize=10.6, fontweight="bold", loc="left", pad=22)
+    ax.legend(frameon=False, loc="lower left", bbox_to_anchor=(0.0, 1.00), ncol=2, fontsize=7.9, columnspacing=0.8)
 
-    fig.suptitle("구단별 2027 전력 공백과 FA 등급 보상세의 경제학: LG 포수·삼성 외야·NC/한화 불펜이 가장 절실하다", fontsize=12.4, fontweight="bold", y=0.955, x=0.04, ha="left")
-    fig.text(0.04, 0.90, "좌: 구자욱 SSG 이적·원태인 잔류·미계약 14인 이탈 반영 기준 (붉을수록 결핍) | 우: A등급(-22–27억)이 외부 영입을 막고 C등급 김호령(-3.3억)은 보상 부담 0", fontsize=8.8, color="#475569")
-    fig.text(0.04, 0.015, "주: A등급 보상세 = 20인 외 보상선수 가치(16억) + 연봉 200%, B등급 = 25인 외(6.5억) + 연봉 100%, C등급 = 보상선수 없음 + 연봉 150%", fontsize=7.9, color="#64748B")
+    fig.suptitle("구단별 2027 전력 공백과 FA 보상 부담의 경제학: LG 포수·삼성 외야·NC/한화 불펜이 가장 절실하다", fontsize=12.4, fontweight="bold", y=0.955, x=0.04, ha="left")
+    fig.text(0.04, 0.90, "좌: 구자욱 SSG 이적·원태인 잔류·미계약 14인 이탈 반영 기준 (붉을수록 결핍) | 우: A등급(-22–27억)이 외부 영입을 막고 C등급 김호령(-3.3억)은 보상선수 0", fontsize=8.8, color="#475569")
+    fig.text(0.04, 0.015, "주: A등급 보상 부담 = 20인 외 보상선수 가치(16억) + 연봉 200%, B등급 = 25인 외(6.5억) + 연봉 100%, C등급 = 보상선수 없음 + 연봉 150%", fontsize=7.9, color="#64748B")
     save_fig(fig, fig_dir / "fig2_team_2027_positional_gaps")
 
 
@@ -250,13 +250,13 @@ def make_fig3(fit: pd.DataFrame, eq: pd.DataFrame, gaps: pd.DataFrame, fig_dir: 
     cols = [NAVY if m == "잔류" else TEAL for m in eq_s["move_type"]]
     ax.barh(y, eq_s["fit_score"], color=cols, height=0.60)
     for yi, r in eq_s.iterrows():
-        tag_m = f"{r['assigned_team']} {r['move_type']} (+{r['delta_war_2027']:.2f}W · 5강 +{r['dp_top5']:.1f}%p)"
-        ax.text(r["fit_score"] + 1.8, yi, tag_m, va="center", ha="left", fontsize=7.9, color=NAVY if r["move_type"] == "잔류" else TEAL, fontweight="bold")
+        tag_m = f"{r['assigned_team']} {r['move_type']} (+{r['delta_war_2027']:.2f} WAR · 5강 +{r['dp_top5']:.1f}%p)"
+        ax.text(r["fit_score"] + 1.8, yi, tag_m, va="center", ha="left", fontsize=7.8, color=NAVY if r["move_type"] == "잔류" else TEAL, fontweight="bold")
 
     ax.set_yticks(y)
     ax.set_yticklabels([f"{r['player']} ({r['pos']}·{r['grade']})" for _, r in eq_s.iterrows()], fontsize=8.5)
     ax.set_xlabel("최적 매칭 종합 점수 (Fit Score)", fontsize=9.0)
-    ax.set_xlim(0, 178)
+    ax.set_xlim(0, 194)
     ax.set_xticks([0, 30, 60, 90, 120])
     ax.xaxis.grid(True, linestyle="-", alpha=0.7)
     ax.set_title("B. 헝가리안 알고리즘 리그 전체 최적 배정", fontsize=10.5, fontweight="bold", loc="left", pad=22)
@@ -267,8 +267,8 @@ def make_fig3(fit: pd.DataFrame, eq: pd.DataFrame, gaps: pd.DataFrame, fig_dir: 
     ax.legend(handles=[h1, h2], frameon=False, loc="lower left", bbox_to_anchor=(0.0, 1.00), ncol=2, fontsize=8.1)
 
     fig.suptitle("누가 어디로 가야 최적일까: 헝가리안 배정 모델이 찾은 2027 FA 8인 최적 행선지", fontsize=12.6, fontweight="bold", y=0.955, x=0.04, ha="left")
-    fig.text(0.04, 0.90, "좌: 붉은 테두리 = 리그 전체 한계가치 극대화 최적 배정, * = 원소속 구단 | 우: 박동원·홍창기(LG)·박상원(한화)·권희동(NC)·정수빈(두산) 잔류, 김호령→롯데·김민수→NC·박치국→키움 이적", fontsize=8.5, color="#475569")
-    fig.text(0.04, 0.015, "주: Fit Score는 포지션별 ΔWAR, 10,000회 몬테카를로 5강·우승 확률 상승폭, A/B/C 등급 보상세를 동시 반영 | 각 구단 포지션당 최대 1명 제약 적용", fontsize=7.9, color="#64748B")
+    fig.text(0.04, 0.90, "좌: 붉은 테두리 = 리그 전체 추가 전력 상승폭 극대화 최적 배정, * = 원소속 구단 | 우: 박동원·홍창기(LG)·박상원(한화)·권희동(NC)·정수빈(두산) 잔류, 김호령→롯데·김민수→NC·박치국→키움 이적", fontsize=8.4, color="#475569")
+    fig.text(0.04, 0.015, "주: Fit Score는 포지션별 ΔWAR, 10,000회 몬테카를로 5강·우승 확률 상승폭, A/B/C 등급 보상 부담을 동시 반영 | 각 구단 포지션당 최대 1명 제약 적용", fontsize=7.9, color="#64748B")
     save_fig(fig, fig_dir / "fig3_optimal_fit_matrix_and_equilibrium")
 
 
@@ -321,7 +321,7 @@ def make_fig4(scen: pd.DataFrame, fig_dir: Path) -> None:
     ax.set_xlim(0, 39.5)
     ax.set_xticks([0, 5, 10, 15, 20, 25])
     ax.xaxis.grid(True, linestyle="-", alpha=0.7)
-    ax.set_title("B. 우승 확률 도약 및 총 투자 규모 (보상세 포함)", fontsize=10.6, fontweight="bold", loc="left", pad=22)
+    ax.set_title("B. 우승 확률 도약 및 총 투자 규모 (보상 비용 포함)", fontsize=10.6, fontweight="bold", loc="left", pad=22)
     ax.legend(frameon=False, loc="lower left", bbox_to_anchor=(0.0, 1.00), ncol=2, fontsize=8.1)
 
     fig.suptitle("2027 시즌 10,000회 몬테카를로 시뮬레이션: LG·롯데는 +31%p 5강 점프, 삼성은 우승 확률 21.7% 복원", fontsize=12.3, fontweight="bold", y=0.955, x=0.04, ha="left")
